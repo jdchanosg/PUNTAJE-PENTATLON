@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Calculadora rápida de puntos para las cinco disciplinas del Pentatlón Militar CISM."
+    />
+    <meta name="theme-color" content="#0f172a" />
+    <title>Calculadora Rápida de Pentatlón Militar CISM</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="https://unpkg.com/lucide@latest" defer></script>
+    <script src="./script.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="Calculadora de Pentatlón, inicio">
+          <span class="brand-mark" aria-hidden="true">
+            <i data-lucide="target"></i>
+          </span>
+          <span class="brand-copy">
+            <span class="brand-name">PENTATLÓN</span>
+            <span class="brand-caption">CALCULADORA CISM</span>
+          </span>
+        </a>
+
+        <div class="topbar-controls">
+          <label class="category-control" for="category">
+            <span class="sr-only">Categoría</span>
+            <i data-lucide="users" aria-hidden="true"></i>
+            <select id="category" name="category">
+              <option value="male">Masculino</option>
+              <option value="female">Femenino</option>
+            </select>
+            <i class="select-chevron" data-lucide="chevron-down" aria-hidden="true"></i>
+          </label>
+          <button class="clear-button" id="clear-button" type="button">
+            <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+            <span>Limpiar todo</span>
+          </button>
+        </div>
+      </header>
+
+      <main>
+        <section class="intro" aria-labelledby="page-title">
+          <div class="intro-copy">
+            <p class="eyebrow"><span class="live-dot"></span> CÁLCULO EN TIEMPO REAL</p>
+            <h1 id="page-title">Tu rendimiento,<br /><span>en puntos.</span></h1>
+            <p class="intro-description">
+              Introduce el resultado final de cada prueba. Los puntos se actualizan automáticamente.
+            </p>
+          </div>
+          <div class="intro-badge" aria-label="Cinco disciplinas">
+            <span class="badge-icon"><i data-lucide="medal" aria-hidden="true"></i></span>
+            <span><strong>5</strong><small>disciplinas</small></span>
+          </div>
+        </section>
+
+        <section class="total-card" aria-labelledby="total-heading" aria-live="polite">
+          <div class="total-topline">
+            <span id="total-heading">TOTAL ACUMULADO</span>
+            <span class="total-indicator"><span></span> EN VIVO</span>
+          </div>
+          <div class="total-main">
+            <p class="total-score" id="total-score">0<span>.0</span></p>
+            <p class="total-unit">puntos</p>
+          </div>
+          <div class="total-footer">
+            <span id="completed-count">0 de 5 pruebas completadas</span>
+            <span class="total-category" id="total-category">MASCULINO</span>
+          </div>
+        </section>
+
+        <section class="discipline-section" aria-labelledby="disciplines-heading">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">RESULTADOS POR PRUEBA</p>
+              <h2 id="disciplines-heading">Tus disciplinas</h2>
+            </div>
+            <span class="section-hint"><i data-lucide="zap" aria-hidden="true"></i> Actualización instantánea</span>
+          </div>
+
+          <div class="discipline-grid">
+            <article class="discipline-card" data-discipline="shooting">
+              <div class="card-heading">
+                <span class="discipline-icon"><i data-lucide="crosshair" aria-hidden="true"></i></span>
+                <span class="discipline-number">01</span>
+              </div>
+              <h3>Tiro con Fusil</h3>
+              <p class="card-description">Puntaje del blanco · 20 tiros</p>
+              <div class="card-fields">
+                <label class="field-label" for="shooting-score">Puntaje del blanco <span>0–200</span></label>
+                <input
+                  class="result-input"
+                  id="shooting-score"
+                  type="text"
+                  inputmode="decimal"
+                  autocomplete="off"
+                  placeholder="186"
+                  aria-describedby="shooting-error"
+                />
+                <p class="field-error" id="shooting-error" aria-live="polite"></p>
+              </div>
+              <div class="card-score">
+                <span>PUNTOS</span>
+                <strong id="shooting-points">—</strong>
+              </div>
+            </article>
+
+            <article class="discipline-card" data-discipline="obstacle-course">
+              <div class="card-heading">
+                <span class="discipline-icon"><i data-lucide="footprints" aria-hidden="true"></i></span>
+                <span class="discipline-number">02</span>
+              </div>
+              <h3>Pista de Obstáculos</h3>
+              <p class="card-description">500 m · Tiempo final</p>
+              <div class="card-fields">
+                <label class="field-label" for="obstacle-course-time">Tiempo <span>mm:ss.d o segundos</span></label>
+                <div class="input-with-unit">
+                  <input
+                    class="result-input"
+                    id="obstacle-course-time"
+                    type="text"
+                    inputmode="decimal"
+                    autocomplete="off"
+                    placeholder="2:25.4"
+                    aria-describedby="obstacle-course-error"
+                  />
+                  <span class="input-unit">min : s</span>
+                </div>
+                <p class="field-error" id="obstacle-course-error" aria-live="polite"></p>
+              </div>
+              <div class="card-score">
+                <span>PUNTOS</span>
+                <strong id="obstacle-course-points">—</strong>
+              </div>
+            </article>
+
+            <article class="discipline-card" data-discipline="swimming">
+              <div class="card-heading">
+                <span class="discipline-icon"><i data-lucide="waves" aria-hidden="true"></i></span>
+                <span class="discipline-number">03</span>
+              </div>
+              <h3>Natación con Obstáculos</h3>
+              <p class="card-description">50 m · Tiempo final</p>
+              <div class="card-fields">
+                <label class="field-label" for="swimming-time">Tiempo <span>segundos</span></label>
+                <div class="input-with-unit">
+                  <input
+                    class="result-input"
+                    id="swimming-time"
+                    type="text"
+                    inputmode="decimal"
+                    autocomplete="off"
+                    placeholder="28.2"
+                    aria-describedby="swimming-error"
+                  />
+                  <span class="input-unit">seg</span>
+                </div>
+                <p class="field-error" id="swimming-error" aria-live="polite"></p>
+              </div>
+              <div class="card-score">
+                <span>PUNTOS</span>
+                <strong id="swimming-points">—</strong>
+              </div>
+            </article>
+
+            <article class="discipline-card" data-discipline="grenades">
+              <div class="card-heading">
+                <span class="discipline-icon"><i data-lucide="crosshair" aria-hidden="true"></i></span>
+                <span class="discipline-number">04</span>
+              </div>
+              <h3>Lanzamiento de Granadas</h3>
+              <p class="card-description">Puntaje total o precisión + distancia</p>
+              <div class="card-fields">
+                <label class="field-label" for="grenade-result">Resultado <span>puntos</span></label>
+                <div class="input-with-unit">
+                  <input
+                    class="result-input"
+                    id="grenade-result"
+                    type="text"
+                    inputmode="decimal"
+                    autocomplete="off"
+                    placeholder="122+56.48"
+                    aria-describedby="grenades-error"
+                  />
+                  <span class="input-unit">A + B</span>
+                </div>
+                <p class="field-error" id="grenades-error" aria-live="polite"></p>
+              </div>
+              <div class="card-score">
+                <span>PUNTOS</span>
+                <strong id="grenades-points">—</strong>
+              </div>
+            </article>
+
+            <article class="discipline-card" data-discipline="cross-country">
+              <div class="card-heading">
+                <span class="discipline-icon"><i data-lucide="mountain" aria-hidden="true"></i></span>
+                <span class="discipline-number">05</span>
+              </div>
+              <h3>Carrera a Campo Traviesa</h3>
+              <p class="card-description" id="cross-country-distance">8,000 m · Tiempo final</p>
+              <div class="card-fields">
+                <label class="field-label" for="cross-country-time">Tiempo <span>mm:ss.d o segundos</span></label>
+                <div class="input-with-unit">
+                  <input
+                    class="result-input"
+                    id="cross-country-time"
+                    type="text"
+                    inputmode="decimal"
+                    autocomplete="off"
+                    placeholder="26:45.5"
+                    aria-describedby="cross-country-error"
+                  />
+                  <span class="input-unit">min : s</span>
+                </div>
+                <p class="field-error" id="cross-country-error" aria-live="polite"></p>
+              </div>
+              <div class="card-score">
+                <span>PUNTOS</span>
+                <strong id="cross-country-points">—</strong>
+              </div>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <footer class="page-footer">
+        <span><i data-lucide="shield-check" aria-hidden="true"></i> Fórmulas CISM 2020</span>
+        <span>Hecho para competir.</span>
+      </footer>
+    </div>
+  </body>
+</html>
